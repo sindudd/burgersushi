@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BurgerLoveSushi</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #000000; /* Netflix dark background */
+            color: #ffffff; /* White text */
+            line-height: 1.6;
+        }
+
+        /* Header styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent for Netflix feel */
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #E50914; /* Netflix red accent */
+            text-decoration: none;
+        }
+
+        /* Hero section */
+        .hero {
+            height: 70vh;
+            background-image: url('https://via.placeholder.com/1920x1080/000000/FFFFFF?text=BurgerLoveSushi+Banner'); /* Placeholder banner image - Replace with your image URL */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 80px; /* Account for fixed header */
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Gallery section */
+        .gallery {
+            padding: 40px 20px;
+        }
+
+        .gallery-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 10px 0;
+        }
+
+        .carousel::-webkit-scrollbar {
+            display: none; /* Hide scrollbar for Netflix-like feel */
+        }
+
+        .card {
+            flex: 0 0 250px; /* Fixed width for cards */
+            background-color: #141414; /* Dark card background */
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05); /* Zoom-in effect */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); /* Shadow effect */
+        }
+
+        .card img {
+            width: 100%;
+            height: 150px; /* Fixed height for images */
+            object-fit: cover;
+        }
+
+        .card-title {
+            padding: 10px;
+            font-size: 1rem;
+            color: #ffffff;
+        }
+
+        /* Arrow buttons for carousel */
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #ffffff;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 1.5rem;
+        }
+
+        .arrow.left {
+            left: 10px;
+        }
+
+        .arrow.right {
+            right: 10px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                flex: 0 0 200px;
+            }
+
+            .card img {
+                height: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 10px 20px;
+            }
+
+            .hero {
+                height: 50vh;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .gallery {
+                padding: 20px 10px;
+            }
+
+            .card {
+                flex: 0 0 150px;
+            }
+
+            .card img {
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">BurgerLoveSushi</a>
+        <!-- Add navigation if needed, e.g., menu items -->
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to BurgerLoveSushi</h1>
+        <!-- Placeholder banner image - Replace the URL in CSS with your actual banner image -->
+    </section>
+
+    <!-- Galleries -->
+    <section class="gallery">
+        <h2 class="gallery-title">Featured Dishes</h2>
+        <div class="carousel-container">
+            <button class="arrow left" onclick="scrollCarousel('featured', -300)">&#8249;</button>
+            <div class="carousel" id="featured">
+                <!-- Replace image URLs and titles below -->
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Featured+1" alt="Featured Dish 1">
+                    <div class="card-title">Delicious Burger</div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Featured+2" alt="Featured Dish 2">
+                    <div class="card-title">Sushi Platter</div>
+                </div>
+                <!-- Add more cards as needed -->
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Featured+3" alt="Featured Dish 3">
+                    <div class="card-title">Combo Meal</div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Featured+4" alt="Featured Dish 4">
+                    <div class="card-title">Special Roll</div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Featured+5" alt="Featured Dish 5">
+                    <div class="card-title">Burger Bowl</div>
+                </div>
+            </div>
+            <button class="arrow right" onclick="scrollCarousel('featured', 300)">&#8250;</button>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <h2 class="gallery-title">Sushi Moments</h2>
+        <div class="carousel-container">
+            <button class="arrow left" onclick="scrollCarousel('sushi', -300)">&#8249;</button>
+            <div class="carousel" id="sushi">
+                <!-- Replace image URLs and titles below -->
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Sushi+1" alt="Sushi Moment 1">
+                    <div class="card-title">Fresh Nigiri</div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Sushi+2" alt="Sushi Moment 2">
+                    <div class="card-title">Sashimi Delight</div>
+                </div>
+                <!-- Add more cards as needed -->
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Sushi+3" alt="Sushi Moment 3">
+                    <div class="card-title">Tempura Roll</div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Sushi+4" alt="Sushi Moment 4">
+                    <div class="card-title">Avocado Maki</div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Sushi+5" alt="Sushi Moment 5">
+                    <div class="card-title">Spicy Tuna</div>
+                </div>
+            </div>
+            <button class="arrow right" onclick="scrollCarousel('sushi', 300)">&#8250;</button>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <h2 class="gallery-title">Burger Creations</h2>
+        <div class="carousel-container">
+            <button class="arrow left" onclick="scrollCarousel('burger', -300)">&#8249;</button>
+            <div class="carousel" id="burger">
+                <!-- Replace image URLs and titles below -->
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Burger+1" alt="Burger Creation 1">
+                    <div class="card-title">Classic Cheeseburger</div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Burger+2" alt="Burger Creation 2">
+                    <div class="card-title">Veggie Burger</div>
+                </div>
+                <!-- Add more cards as needed -->
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Burger+3" alt="Burger Creation 3">
+                    <div class="card-title">Bacon Deluxe</div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Burger+4" alt="Burger Creation 4">
+                    <div class="card-title">Spicy Jalapeño</div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/250x150/333333/FFFFFF?text=Burger+5" alt="Burger Creation 5">
+                    <div class="card-title">Mushroom Swiss</div>
+                </div>
+            </div>
+            <button class="arrow right" onclick="scrollCarousel('burger', 300)">&#8250;</button>
+        </div>
+    </section>
+
+    <!-- JavaScript for carousel scrolling -->
+    <script>
+        function scrollCarousel(id, amount) {
+            const carousel = document.getElementById(id);
+            carousel.scrollBy({
+                left: amount,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
